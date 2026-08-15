@@ -1,0 +1,10 @@
+{
+    "name": "more_modifiers",
+    "display_name": "More Modifiers",
+    "desc": "Add more modifiers to manipulate notes in charts",
+    "creator": "Daiter",
+    "version": 2,
+    "types": {
+        "require": "more_mods",
+    },
+}
