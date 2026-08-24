@@ -75,4 +75,31 @@ for _, m in ipairs(customMods) do
 	end
 end
 
+-- PracticePerfect is a runtime modifier, not a sequential chart transform, so it
+-- belongs in the game's "One use" (non-sequential) modifier group rather than the
+-- "Sequential modifiers" group. The modifier select UI decides the group through
+-- ModifierSelectModel:isOneUse(), which checks membership in that model's local
+-- OneUseModifiers list. Reach into that shared local (the same debug.getupvalue
+-- technique used above) and register PracticePerfect there so the group label,
+-- the single-add limit, and the list ordering all agree.
+local ModifierSelectModel = require("sphere.models.ModifierSelectModel")
+
+do
+	local found = false
+	local i = 0
+	while true do
+		i = i + 1
+		local name, value = debug.getupvalue(ModifierSelectModel.isOneUse, i)
+		if name == nil then
+			break
+		end
+		if name == "OneUseModifiers" and type(value) == "table" then
+			table.insert(value, "PracticePerfect")
+			found = true
+			break
+		end
+	end
+	assert(found, "MoreModifiers: could not find ModifierSelectModel's OneUseModifiers list")
+end
+
 print("MoreModifiers: registered " .. #customMods .. " custom modifiers")
